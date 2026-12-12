@@ -35,13 +35,9 @@ Tämän tiedoston ulkopuolella toteutus on tehty englanniksi.
 # Testin ajaminen komentoriviltä
 
 1. Lataa tämä projekti itsellesi
+2. Asenna projektin paketit `npm install`
+3. Asenna playwright-riippuvuudet `npx playwright install --with-deps`
+4. Aja testi `npx playwright test`
 
-2. Asenna playwright jos ei jo asennettuna ajamalla tämä komento projektin juuressa (vaatii Noden)
-`npx playwright install --with-deps`
-
-3. Aja testi
-`npx playwright test`
-
-4. Avaa playwright-raportti
-`npx playwright show-report`
+5. Avaa playwright-raportti `npx playwright show-report`
 
