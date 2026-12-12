@@ -3,7 +3,7 @@ Demoblaze – Playwright Smoke-testi
 # Kuvaus
 
 Tämä on end-to-end savutesti toteutettuna https://www.demoblaze.com/-nettikauppaa vasten.
-Lähestyin tehtävää nettikaupan kriittisimpien ominaisuuksien kannalta, joka tässä tapauksessa on tuotteiden tilausprosessi. Ohjeistuksessa oli tarkennettu yksittäinen testi, joten pyrin tiivistämään tähän oman tulkintani mukaan kriittisimmät ominaisuudet. 
+Lähestyin tehtävää nettikaupan kriittisimpien ominaisuuksien kannalta, joka tässä tapauksessa on tuotteiden tilausprosessi. Ohjeistuksessa oli tarkennettu yksittäinen testi, joten pyrin tiivistämään tähän oman tulkintani mukaan kriittisimmät ominaisuudet. Oletuksena testi ajetaan kaikkia kolmea selainta vasten käyttäen kolmea "workkeria"
 Oikea toiminta on varmennettu testissä sekä käyttöliittymällä, että demoblazen verkkoliikennettä vasten.
 
 Jos kyseessä olisi "oikea"-savutestitapaus ja tavoitteena kattaa kaikki kriittiset ominaisuudet, kehittäisin testejä kattamaan myös mm. kirjautumisominaisuudet (mahdollisesti myös autentikaation hallinnan). `Testin kuvaus`-otsikon alla esimerkit miten testejä voisi jatkaa.
@@ -38,6 +38,5 @@ Tämän tiedoston ulkopuolella toteutus on tehty englanniksi.
 2. Asenna projektin paketit `npm install`
 3. Asenna playwright-riippuvuudet `npx playwright install --with-deps`
 4. Aja testi `npx playwright test`
-
 5. Avaa playwright-raportti `npx playwright show-report`
 
