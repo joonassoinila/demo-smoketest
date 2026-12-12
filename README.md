@@ -1,20 +1,44 @@
-This is a demo project for smoke testing https://www.demoblaze.com/.
+Demoblaze – Playwright Smoke-testi
 
-# Description
+# Kuvaus
 
-Tests are focused on the most "business" critical paths of demoblaze. Since demoblaze is a demo-webstore, most business critical paths are of course access to demoblaze.com, login and order handling.
-For the sake of simplicity in this demo, all tests are in a single test-suite.
+Tämä on end-to-end savutesti toteutettuna https://www.demoblaze.com/-nettikauppaa vasten.
+Lähestyin tehtävää nettikaupan kriittisimpien ominaisuuksien kannalta, joka tässä tapauksessa on tuotteiden tilausprosessi. Ohjeistuksessa oli tarkennettu yksittäinen testi, joten pyrin tiivistämään tähän oman tulkintani mukaan kriittisimmät ominaisuudet. 
+Oikea toiminta on varmennettu testissä sekä käyttöliittymällä, että demoblazen liikennettä vasten.
 
-| ID      | Description | Pre-Conditions | Steps | Results |
-| :------ | :---------: | -------------: | ----: | ------- |
-| SMOKE01 |    True     |          23.99 |       |
-| SMOKE02 |    True     |          23.99 |       |
-| SMOKE03 |    False    |          19.99 |       |
+Tämän tiedoston ulkopuolella toteutus on tehty englanniksi.
 
-# How to run tests
+## Testin kuvaus
 
-Locally run the following commands:
+| ID | Nimi | Vaiheet | Tulokset |
+|:----:|------|---------|----------|
+|  SMOKE-01  |  Complete purchase flow    |   1.Avaa selain ja navigoi https://www.demoblaze.com/ <br> 2.     |          |
 
--
+## Projektin rakenne
+/constants
+    elements.ts
+    interfaces.ts
+/data
+    categories.ts
+    formData.ts
+/helper_functions
+    apiresponse.ts
+/tests
+    smoke-test
 
-#
+# Testin ajaminen komentoriviltä
+
+1. Lataa tämä projekti itsellesi
+
+2. Luo .env-tiedosto projektin juureen seuraavalla sisällöllä ilman lainausmerkkejä
+`baseURL=https://www.demoblaze.com/`
+
+3. Asenna playwright jos ei jo asennettuna ajamalla tämä komento projektin juuressa (vaatii Noden)
+`npx playwright install --with-deps`
+
+4. Aja testi
+`npx playwright test`
+
+5. Avaa playwright-raportti
+`npx playwright show-report`
+
