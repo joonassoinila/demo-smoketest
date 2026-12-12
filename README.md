@@ -36,15 +36,12 @@ Tämän tiedoston ulkopuolella toteutus on tehty englanniksi.
 
 1. Lataa tämä projekti itsellesi
 
-2. Luo .env-tiedosto projektin juureen seuraavalla sisällöllä ilman lainausmerkkejä
-`baseURL=https://www.demoblaze.com/`
-
-3. Asenna playwright jos ei jo asennettuna ajamalla tämä komento projektin juuressa (vaatii Noden)
+2. Asenna playwright jos ei jo asennettuna ajamalla tämä komento projektin juuressa (vaatii Noden)
 `npx playwright install --with-deps`
 
-4. Aja testi
+3. Aja testi
 `npx playwright test`
 
-5. Avaa playwright-raportti
+4. Avaa playwright-raportti
 `npx playwright show-report`
 
