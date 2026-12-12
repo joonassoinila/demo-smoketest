@@ -24,7 +24,7 @@ export default defineConfig({
     timeout: 15_000,
   },
   use: {
-    baseURL: process.env.baseURL || 'https://www.demoblaze.com/',
+    baseURL: 'https://www.demoblaze.com',
     storageState: {
       cookies: [],
       origins: []

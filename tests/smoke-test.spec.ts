@@ -5,7 +5,7 @@ import { formData } from '../data/formData';
 import { orderFormFieldIds } from '../constants/elements';
 import { waitForApiResponse } from '../helper_functions/apiresponse';
 
-test('SMOKE-01 Complete purchase flow', async ({ page }) => {
+test('SMOKE-01 Can complete purchase flow', async ({ page }) => {
 
   // Test configuration
   const productCount = 2;
@@ -13,6 +13,7 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
   const endpointAddCart = '/addtocart';
   const endpointCart = '/viewcart';
   const endpointDeleteCart = '/deletecart';
+  const endpointViewCart = '/cart.html'
 
   let productTitle: string;
   let productPrice: number;
@@ -20,7 +21,7 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
   // Navigate to storefront
   await test.step('Open storefront', async () => {
 
-    await page.goto(process.env.baseURL!);
+    await page.goto('/');
 
     await expect(page.getByText('PRODUCT STORE Home')).toBeVisible();
 
@@ -50,8 +51,10 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
     productTitle = product.title;
     productPrice = Number(product.price);
 
+    // Navigate to first product
     await page.getByRole('link', { name: productTitle }).click();
 
+    // Verify firt product title found and price matches
     await expect(
       page.getByRole('heading', { name: productTitle })
     ).toBeVisible();
@@ -67,6 +70,7 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
 
     for (let i = 0; i < productCount; i++) {
 
+      // Init add-to-cart promise
       const addCartPromise = waitForApiResponse(
         page, endpointAddCart, 'POST', 200
       );
@@ -74,7 +78,7 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
       await page.getByRole('link', { name: 'Add to cart' }).click();
 
       const response = await addCartPromise;
-
+      // Verify cart updated successfully      
       expect(response.status()).toBe(200);
 
     }
@@ -84,19 +88,23 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
   // Navigate to cart and verify contents
   await test.step('Verify cart', async () => {
 
+    // Init cart loading promise
     const cartResponsePromise = waitForApiResponse(
       page, endpointCart, 'POST', 200
     );
 
-    await page.goto(`${process.env.baseURL}cart.html`);
+    // Navigate via URL to cart
+    await page.goto(endpointViewCart);
 
     const response = await cartResponsePromise;
     const responseData = await response.json();
 
+    // Verify correct number of products in cart on response
     expect(responseData.Items).toHaveLength(productCount);
 
     const productPriceTotal = productPrice * productCount;
 
+    // Verify elements
     await expect(
       page.getByRole('heading', { name: 'Products' })
     ).toBeVisible();
@@ -105,11 +113,12 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
       page.getByRole('button', { name: 'Place Order' })
     ).toBeVisible();
 
-    // Verify rendered products
+    // Verify rendered products and count
     const cartRows = page.locator('#tbodyid tr.success');
 
     await expect(cartRows).toHaveCount(productCount);
 
+    // Verify rendered rows contain matching product information
     for (const row of await cartRows.all()) {
       await expect(row.locator('td').nth(1)).toHaveText(productTitle);
       await expect(row.locator('td').nth(2)).toHaveText(String(productPrice));
@@ -129,15 +138,17 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
 
     await page.getByRole('button', { name: 'Place Order' }).click();
 
-    // Verify order form
+    // Verify order form visible
     await expect(
       page.getByRole('button', { name: 'Purchase' })
     ).toBeVisible();
 
+    // Verify order form sum
     await expect(
       page.locator('#totalm')
     ).toContainText(`Total: ${productPriceTotal}`);
 
+    // Verify form fields
     for (const field of orderFormFieldIds) {
       await expect(page.locator(`#${field}`)).toBeVisible();
     }
@@ -152,13 +163,15 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
 
     }
 
-    // Submit purchase
+    // Init cart deletion promise
     const deleteCartPromise = waitForApiResponse(
       page, endpointDeleteCart, 'POST', 200
     );
 
+    // Confirm order
     await page.getByRole('button', { name: 'Purchase' }).click();
 
+    // Wait cart deletion response
     await deleteCartPromise;
 
     // Verify purchase confirmation
@@ -172,23 +185,24 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
 
     // Verify fields on confirmation
     const confirmationText = confirmation.locator('p');
-
+    // Sum
     await expect(confirmationText).toContainText(
       `Amount: ${productPriceTotal} USD`
     );
-
+    // Card-number
     await expect(confirmationText).toContainText(
       `Card Number: ${formData.card}`
     );
-
+    // Name on order
     await expect(confirmationText).toContainText(
       `Name: ${formData.name}`
     );
 
-
-    // Verify confirmation date (US locale: M/D/YYYY)
-    const expectedDate = new Date().toLocaleDateString('en-US');
-
+    // Verify confirmation date (Pacific-locale)
+    const expectedDate = new Date().toLocaleDateString('en-US', {
+      timeZone: 'Pacific/Pago_Pago'
+    });
+    // Date
     await expect(confirmationText).toContainText(
       `Date: ${expectedDate}`
     );
@@ -198,6 +212,7 @@ test('SMOKE-01 Complete purchase flow', async ({ page }) => {
 
     await okButton.click();
 
+    // Expect confirmation to disappear
     await expect(confirmation).toBeHidden();
 
   });
